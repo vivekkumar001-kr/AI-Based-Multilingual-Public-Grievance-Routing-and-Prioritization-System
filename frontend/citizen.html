@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Citizen Grievance Portal | CSEAIML2026-P16</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Dedicated Citizen Portal Specific Enhancements */
+    .portal-role-banner {
+      background: #EFF6FF;
+      border-bottom: 1px solid #BFDBFE;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .officer-portal-link {
+      background: var(--civic-blue);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease;
+    }
+    .officer-portal-link:hover {
+      background: var(--civic-blue-hover);
+    }
+    .citizen-hero-box {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-xs);
+    }
+    .citizen-features-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .feature-mini-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .feature-icon-box {
+      font-size: 1.4rem;
+      background: #EFF6FF;
+      padding: 0.4rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+    @media (max-width: 900px) {
+      .citizen-features-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div>
+        <span>GOVERNMENT CITIZEN PORTAL • DEEP LEARNING NATURAL LANGUAGE PROCESSING SYSTEM</span>
+      </div>
+      <div style="display:flex; align-items:center; gap: 1rem;">
+        <span class="topbar-badge">Project ID: CSEAIML2026-P16</span>
+        <span>Citizen Services Gateway</span>
+      </div>
+    </div>
+
+    <!-- Portal Switcher Bar -->
+    <div class="portal-role-banner">
+      <div style="display:flex; align-items:center; gap:0.5rem; color:#1E3A8A; font-weight:600;">
+        <span>👤 <strong>Citizen View:</strong> Public Grievance Intake, AI Triage & Resolution Tracking</span>
+      </div>
+      <div>
+        <a href="/officer" class="officer-portal-link">
+          <span>🛡️ Redressal Officer Portal</span>
+          <span>➔</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <a href="/" class="brand-section">
+        <div class="brand-emblem">🏛️</div>
+        <div class="brand-titles">
+          <h1>
+            National Public Grievance Portal
+            <span class="live-badge"><span class="pulse-dot"></span> AI Triage Active</span>
+          </h1>
+          <p>File grievances in your language • Real-time AI routing to jurisdictional nodal officers</p>
+        </div>
+      </a>
+
+      <!-- Citizen Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="intake" role="tab">
+          <span>📝</span> Lodge Grievance
+        </button>
+        <button class="nav-tab-btn" data-tab="tracking" role="tab">
+          <span>🔍</span> Track Status
+        </button>
+        <button class="nav-tab-btn" data-tab="charter" role="tab">
+          <span>📜</span> Citizen Charter & FAQs
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- Welcome Hero -->
+    <div class="citizen-hero-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h2 style="font-size:1.4rem; font-weight:800; color:#0F172A; margin-bottom:0.25rem;">
+            Direct Citizen Grievance Redressal
+          </h2>
+          <p style="font-size:0.88rem; color:#475569; max-width:850px;">
+            Submit your complaints freely in <strong>any Indian or international language</strong> (English, हिन्दी, தமிழ், తెలుగు, বাংলা, मराठी, Hinglish). Our Deep Learning neural model analyzes the issue, identifies public safety hazards, and dispatches directly to the responsible jurisdictional authority.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="action-btn" onclick="window.switchTab('tracking')" style="padding:0.6rem 1.1rem; font-weight:700;">
+            🔍 Track Existing Complaint
+          </button>
+        </div>
+      </div>
+
+      <div class="citizen-features-row">
+        <div class="feature-mini-card">
+          <div class="feature-icon-box">🌐</div>
+          <div>
+            <div style="font-weight:700; font-size:0.85rem; color:#0F172A;">Multilingual Freedom</div>
+            <div style="font-size:0.75rem; color:#64748B; margin-top:0.2rem;">Write in native script or English letters (Hinglish). Automatic language detection.</div>
+          </div>
+        </div>
+        <div class="feature-mini-card">
+          <div class="feature-icon-box">⚡</div>
+          <div>
+            <div style="font-weight:700; font-size:0.85rem; color:#0F172A;">Instant AI Triage</div>
+            <div style="font-size:0.75rem; color:#64748B; margin-top:0.2rem;">Zero manual wait queues. Neural network categorizes and routes within 1 millisecond.</div>
+          </div>
+        </div>
+        <div class="feature-mini-card">
+          <div class="feature-icon-box">⏱️</div>
+          <div>
+            <div style="font-weight:700; font-size:0.85rem; color:#0F172A;">Guaranteed Legal SLAs</div>
+            <div style="font-size:0.75rem; color:#64748B; margin-top:0.2rem;">Emergency P1 hazards resolved in &lt;8 hours. Routine matters within 7 days.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 1: Citizen Grievance Intake (Lodge Grievance)
+         ========================================================================= -->
+    <div id="tab-intake" class="tab-pane active">
+      <div class="section-header">
+        <div>
+          <h2>Lodge a New Grievance</h2>
+          <p>Describe your issue below. Watch the live AI neural triage card detect your department, urgency, and location in real time.</p>
+        </div>
+      </div>
+
+      <div class="intake-grid">
+        <!-- Citizen Complaint Input Form -->
+        <div class="card">
+          <div class="card-title">
+            <span>Grievance Submission Form</span>
+            <span style="font-size:0.75rem; color:#64748B; font-weight:normal;">Public Service Guarantee</span>
+          </div>
+          <div class="card-subtitle">
+            Write your grievance freely in English, Hindi (हिन्दी), Tamil (தமிழ்), Telugu (తెలుగు), Bengali (বাংলা), Marathi (मराठी), Hinglish, or your native language.
+          </div>
+
+          <!-- Sample quick complaint chips -->
+          <div class="sample-chips-label">Quick Test Scenarios (Click to Load):</div>
+          <div id="sample-chips-container" class="sample-chips-container">
+            <!-- Rendered by JS -->
+          </div>
+
+          <form id="complaint-form">
+            <div class="input-group">
+              <div class="input-label">
+                <span>Grievance Description (Free Text) *</span>
+                <span id="detected-lang-tag" class="lang-detected-tag"></span>
+              </div>
+              <div class="textarea-wrapper">
+                <textarea 
+                  id="grievance-text" 
+                  class="grievance-textarea" 
+                  placeholder="Describe your issue with location, street, landmark, and problem details in your language..."
+                  required
+                ></textarea>
+              </div>
+              <div class="textarea-footer">
+                <span id="char-count">0 characters</span>
+                <button type="button" id="voice-dictate-btn" class="voice-btn">
+                  🎙️ Simulate Voice Input
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="input-label" for="citizen-name">Citizen Full Name *</label>
+                <input type="text" id="citizen-name" class="text-input" placeholder="e.g. Ramesh Chandra / Priya Sharma" required>
+              </div>
+              <div>
+                <label class="input-label" for="citizen-phone">Mobile Contact (for SMS / OTP alerts)</label>
+                <input type="tel" id="citizen-phone" class="text-input" placeholder="+91-98XXXXXXXX">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="citizen-email">Email Address (for resolution proof receipt)</label>
+              <input type="email" id="citizen-email" class="text-input" placeholder="citizen@example.com">
+            </div>
+
+            <button type="submit" id="submit-complaint-btn" class="submit-btn">
+              🚀 Submit Grievance for Automated Routing
+            </button>
+          </form>
+        </div>
+
+        <!-- Real-Time AI Neural Triage Card -->
+        <div class="card ai-preview-card">
+          <div class="card-title">
+            <span>AI Real-Time Triage</span>
+            <span id="ai-typing-indicator" style="font-size:0.75rem; color:#64748B; font-weight:normal;">Awaiting citizen description...</span>
+          </div>
+          
+          <div id="live-ai-preview-container">
+            <div style="text-align:center; padding: 2.5rem 1rem; color:#64748B;">
+              <div style="font-size:2rem; margin-bottom:0.5rem;">🤖</div>
+              <p style="font-weight:600; color:#334155;">Type your complaint on the left</p>
+              <p style="font-size:0.8rem; margin-top:0.3rem;">The Deep Learning Neural Network will classify the department, extract key details (NER), compute public safety urgency, and calculate the SLA in real time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 2: Citizen Status Tracking Portal
+         ========================================================================= -->
+    <div id="tab-tracking" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>Track Grievance Status & Resolution Timeline</h2>
+          <p>Real-time transparency on nodal authority dispatch, field inspection status, and estimated resolution timeline.</p>
+        </div>
+      </div>
+
+      <!-- Tracking Search Box -->
+      <div class="tracking-search-card">
+        <label for="tracking-id-input" style="font-size:0.88rem; font-weight:700; color:#0F172A;">
+          Enter Citizen Grievance Tracking ID
+        </label>
+        <div class="search-input-wrapper">
+          <input 
+            type="text" 
+            id="tracking-id-input" 
+            class="tracking-input" 
+            placeholder="e.g. GRV-2026-54407"
+            autocomplete="off"
+          >
+          <button type="button" id="track-search-btn" class="track-btn">
+            🔍 Check Live Status
+          </button>
+        </div>
+        <div class="quick-track-samples">
+          <span>Try Recent Examples:</span>
+          <a class="quick-id-link" onclick="window.quickTrack('GRV-2026-54407')">GRV-2026-54407 (Hindi P1)</a>
+          <a class="quick-id-link" onclick="window.quickTrack('GRV-2026-69177')">GRV-2026-69177 (Tamil P1)</a>
+          <a class="quick-id-link" onclick="window.quickTrack('GRV-2026-17125')">GRV-2026-17125 (Hinglish P1)</a>
+          <a class="quick-id-link" onclick="window.quickTrack('GRV-2026-26446')">GRV-2026-26446 (English P3)</a>
+        </div>
+      </div>
+
+      <div id="tracking-error-msg" style="display:none; padding:1rem; background:#FEF2F2; color:#B91C1C; border-radius:var(--radius-md); margin-bottom:1.5rem; font-weight:600;"></div>
+
+      <!-- Tracking Result Area -->
+      <div id="tracking-result-area" class="tracking-result-grid" style="display:none;">
+        <div>
+          <!-- Summary Header -->
+          <div class="card" style="margin-bottom: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem;">
+              <div>
+                <span id="track-res-dept" class="dept-badge" style="font-size:0.85rem; padding:0.25rem 0.65rem;">Department</span>
+                <span id="track-res-urgency" class="priority-pill P1" style="margin-left:0.5rem;">Urgency</span>
+              </div>
+              <span id="track-res-status" class="status-pill In_Progress">Status</span>
+            </div>
+            
+            <h3 id="track-res-summary-title" style="font-size:1.15rem; font-weight:700; color:#0F172A; margin-bottom:0.4rem;">Grievance Title</h3>
+            <p id="track-res-summary-body" style="font-size:0.88rem; color:#475569; margin-bottom:1rem; line-height:1.5;"></p>
+
+            <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:var(--radius-md); padding:0.85rem 1rem; font-size:0.82rem;">
+              <div style="font-weight:700; color:#334155; margin-bottom:0.25rem;">Original Grievance Text Filed:</div>
+              <p id="track-res-original" style="color:#0F172A; font-style:italic;"></p>
+              <div id="track-res-date" style="color:#64748B; font-size:0.75rem; margin-top:0.4rem;"></div>
+            </div>
+          </div>
+
+          <!-- Visual Progress Timeline -->
+          <div class="timeline-card">
+            <h3 style="font-size:1.05rem; font-weight:700; color:#0F172A; margin-bottom:0.25rem;">
+              Audit Progress Timeline
+            </h3>
+            <p style="font-size:0.8rem; color:#64748B;">Transparent step-by-step history of this grievance from AI triage to field execution.</p>
+
+            <div id="track-res-timeline" class="timeline-list">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar: Nodal Officer Card & Actions -->
+        <div>
+          <div class="officer-card">
+            <h4 style="font-size:0.76rem; font-weight:700; text-transform:uppercase; color:#64748B; letter-spacing:0.04em; margin-bottom:0.75rem;">
+              Assigned Jurisdictional Authority
+            </h4>
+            <div id="track-res-officer-card">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <div class="card">
+            <h4 style="font-size:0.85rem; font-weight:700; color:#0F172A; margin-bottom:0.75rem;">Citizen Actions</h4>
+            <div style="display:flex; flex-direction:column; gap:0.6rem;">
+              <button type="button" id="print-receipt-btn" class="action-btn" style="text-align:center; padding:0.6rem;">
+                📄 Download Grievance Receipt (PDF)
+              </button>
+              <button type="button" id="request-escalation-btn" class="action-btn" style="text-align:center; padding:0.6rem; color:#EA580C; border-color:#FED7AA;">
+                ⚠️ Request Priority Escalation
+              </button>
+              <button type="button" id="submit-feedback-btn" class="action-btn" style="text-align:center; padding:0.6rem; color:#059669; border-color:#A7F3D0;">
+                ⭐ Rate Resolution Quality
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 3: Citizen Charter & FAQs
+         ========================================================================= -->
+    <div id="tab-charter" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>Citizen Charter & Service Level Standards</h2>
+          <p>Commitments under the Public Grievance Redressal Guarantee and Right to Public Services.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <h3 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin-bottom:0.5rem;">SLA Resolution Commitments by Urgency</h3>
+        <p style="font-size:0.85rem; color:#64748B; margin-bottom:1rem;">Every grievance registered on this portal receives a statutory Service Level Agreement (SLA) timestamp:</p>
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Urgency Description</th>
+                <th>Statutory SLA Max</th>
+                <th>Action Protocol</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="priority-pill P1">P1 - Critical</span></td>
+                <td>Direct hazard to life, live wires, open manholes, contaminated water outbreak, hospital ICU negligence.</td>
+                <td><strong>8 Hours</strong></td>
+                <td>Immediate field crew dispatch, area cordoned off within 2 hours.</td>
+              </tr>
+              <tr>
+                <td><span class="priority-pill P2">P2 - High</span></td>
+                <td>Colony-wide water cut, major road cave-in, uncollected dead animals, large-scale blackouts.</td>
+                <td><strong>24 Hours</strong></td>
+                <td>Work order dispatched to zonal engineer, physical inspection scheduled.</td>
+              </tr>
+              <tr>
+                <td><span class="priority-pill P3">P3 - Medium</span></td>
+                <td>Potholes, non-functional streetlights, late night noise violations, illegal fees.</td>
+                <td><strong>72 Hours</strong></td>
+                <td>Jurisdictional maintenance queue review and resolution notice.</td>
+              </tr>
+              <tr>
+                <td><span class="priority-pill P4">P4 - Routine</span></td>
+                <td>Meter calibration queries, property tax clarifications, general civic suggestions.</td>
+                <td><strong>7 Days (168 Hrs)</strong></td>
+                <td>Standard departmental response with verification.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin-bottom:1rem;">Frequently Asked Questions (FAQs)</h3>
+        <div style="display:flex; flex-direction:column; gap:1rem; font-size:0.88rem;">
+          <div>
+            <div style="font-weight:700; color:#0F172A;">Q1: Can I write my grievance in Hindi or other regional Indian languages?</div>
+            <div style="color:#475569; margin-top:0.25rem;">Yes! The system natively accepts Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, English, and Romanized text (Hinglish). Our Deep Learning NLP system automatically classifies it without needing manual translation.</div>
+          </div>
+          <div>
+            <div style="font-weight:700; color:#0F172A;">Q2: What happens if my complaint is not resolved within the SLA?</div>
+            <div style="color:#475569; margin-top:0.25rem;">If the SLA deadline passes without resolution, the system automatically triggers an automated escalation to the District Magistrate / Additional Commissioner, and you can also click "Request Priority Escalation".</div>
+          </div>
+          <div>
+            <div style="font-weight:700; color:#0F172A;">Q3: How do I know who is handling my complaint?</div>
+            <div style="color:#475569; margin-top:0.25rem;">Use the "Track Status" tab with your Tracking ID. You will see the designated Nodal Officer's name, office address, official phone number, and email.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       SUBMISSION CONFIRMATION MODAL
+       ========================================================================= -->
+  <div id="submission-modal" class="modal-backdrop">
+    <div class="modal-container" style="max-width: 580px; text-align:center;">
+      <div class="modal-body" style="padding: 2.25rem 2rem;">
+        <div style="font-size:3rem; margin-bottom:0.75rem;">🎉</div>
+        <h3 style="font-size:1.4rem; font-weight:800; color:#0F172A; margin-bottom:0.35rem;">
+          Grievance Registered Successfully
+        </h3>
+        <p style="font-size:0.88rem; color:#64748B; margin-bottom:1.5rem;">
+          Your grievance has been analyzed by the Deep Learning Neural Engine and routed to the jurisdictional nodal authority.
+        </p>
+
+        <div style="background:#F8FAFC; border:2px dashed #CBD5E1; border-radius:var(--radius-md); padding:1rem; margin-bottom:1.5rem;">
+          <div style="font-size:0.75rem; font-weight:700; text-transform:uppercase; color:#64748B; letter-spacing:0.04em;">Your Official Tracking ID</div>
+          <div id="modal-tracking-id" style="font-family:var(--font-mono); font-size:1.6rem; font-weight:800; color:#1E3A8A; letter-spacing:0.05em; margin:0.3rem 0;">GRV-2026-XXXXX</div>
+          <div style="font-size:0.75rem; color:#64748B;">Keep this ID to track your grievance resolution progress</div>
+        </div>
+
+        <div style="text-align:left; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:var(--radius-md); padding:1rem; font-size:0.84rem; display:flex; flex-direction:column; gap:0.4rem; margin-bottom:1.5rem;">
+          <div><strong style="color:#64748B;">Assigned Department:</strong> <span id="modal-department" style="font-weight:700; color:#0F172A;"></span></div>
+          <div><strong style="color:#64748B;">Urgency Category:</strong> <span id="modal-urgency" style="font-weight:700; color:#DC2626;"></span></div>
+          <div><strong style="color:#64748B;">Nodal Officer:</strong> <span id="modal-officer" style="font-weight:600; color:#0F172A;"></span></div>
+          <div><strong style="color:#64748B;">SLA Target:</strong> <span id="modal-sla" style="font-weight:600; color:#059669;"></span></div>
+        </div>
+
+        <div style="display:flex; gap:0.75rem;">
+          <button type="button" class="action-btn" style="flex:1; padding:0.75rem;" onclick="window.closeSubmissionModal()">
+            File Another Grievance
+          </button>
+          <button type="button" id="modal-view-status-btn" class="submit-btn" style="flex:1; padding:0.75rem;">
+            🔍 Track Live Status Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Project ID: CSEAIML2026-P16</strong> • National Public Grievance Intake & Tracking System
+      </div>
+      <div>
+        Built with Deep Learning Neural NLP • <a href="/officer" style="color:var(--civic-primary); text-decoration:none; font-weight:600;">Switch to Officer Command Portal →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/citizen.js"></script>
+</body>
+</html>

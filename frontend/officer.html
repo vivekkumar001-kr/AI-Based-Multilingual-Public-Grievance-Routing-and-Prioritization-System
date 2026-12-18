@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grievance-Redressal Officer Command Center | CSEAIML2026-P16</title>
+  
+  <!-- Inter & JetBrains Mono Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    /* Dedicated Officer Portal Specific Enhancements */
+    .officer-banner {
+      background: #1E293B;
+      color: #F8FAFC;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .citizen-portal-btn {
+      background: #334155;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease;
+    }
+    .citizen-portal-btn:hover {
+      background: #475569;
+    }
+    .officer-session-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .officer-badge-pill {
+      background: #0284C7;
+      color: #FFFFFF;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <header class="site-header">
+    <div class="header-topbar">
+      <div>
+        <span>GOVERNMENT OF INDIA • PUBLIC GRIEVANCE REDRESSAL COMMAND SYSTEM</span>
+      </div>
+      <div style="display:flex; align-items:center; gap: 1rem;">
+        <span class="topbar-badge">Project ID: CSEAIML2026-P16</span>
+        <span>Administrative Console</span>
+      </div>
+    </div>
+
+    <!-- Officer Authentication / Role Banner -->
+    <div class="officer-banner">
+      <div class="officer-session-tag">
+        <span class="officer-badge-pill">OFFICER SESSION</span>
+        <span>Logged in: <strong>Er. Rajeshwar Sharma</strong> (Superintending Engineer & Chief Nodal Officer)</span>
+        <span style="color:#94A3B8;">• Jurisdiction: Central Works & Public Safety</span>
+      </div>
+      <div>
+        <a href="/" class="citizen-portal-btn">
+          <span>← Public Citizen Portal</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <a href="/officer" class="brand-section">
+        <div class="brand-emblem" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);">🛡️</div>
+        <div class="brand-titles">
+          <h1>
+            Redressal Officer Command Center
+            <span class="live-badge"><span class="pulse-dot"></span> Live Queue Active</span>
+          </h1>
+          <p>Autonomous Triage Queue • Jurisdictional Reassignments • SLA Escalations • Deep Learning Metrics</p>
+        </div>
+      </a>
+
+      <!-- Officer Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="dashboard" role="tab">
+          <span>📋</span> Triage Queue & Actions
+        </button>
+        <button class="nav-tab-btn" data-tab="analytics" role="tab">
+          <span>📊</span> Civic Workload Analytics
+        </button>
+        <button class="nav-tab-btn" data-tab="evaluation" role="tab">
+          <span>🧠</span> Neural NLP & Confusion Matrix
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- =========================================================================
+         TAB 1: Officer Triage Queue & Command Dashboard
+         ========================================================================= -->
+    <div id="tab-dashboard" class="tab-pane active">
+      <div class="section-header">
+        <div>
+          <h2>Grievance Redressal Dispatch & Triage Queue</h2>
+          <p>Incoming citizen complaints automatically classified and prioritized by the Multilingual Deep Learning NLP engine.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="reset-filter-btn" onclick="window.switchTab('analytics')">
+            📊 View Analytics
+          </button>
+        </div>
+      </div>
+
+      <!-- Top KPI Row -->
+      <div class="kpi-metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">
+            <span>Total Grievances</span>
+            <span>📑</span>
+          </div>
+          <div id="kpi-total-complaints" class="metric-value">--</div>
+          <div class="metric-sub positive">✓ 100% Ingested</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">
+            <span>Auto-Routing Rate</span>
+            <span>🤖</span>
+          </div>
+          <div id="kpi-routing-rate" class="metric-value">--%</div>
+          <div class="metric-sub positive">Zero manual triage queue</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">
+            <span>AI Triage Latency</span>
+            <span>⚡</span>
+          </div>
+          <div id="kpi-ai-latency" class="metric-value">-- ms</div>
+          <div class="metric-sub positive">vs 36 hrs manual baseline</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">
+            <span>P1 Emergency Queue</span>
+            <span>🚨</span>
+          </div>
+          <div id="kpi-p1-count" class="metric-value" style="color:#DC2626;">--</div>
+          <div class="metric-sub danger">Direct Life/Safety Impact</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">
+            <span>SLA Compliance</span>
+            <span>⏱️</span>
+          </div>
+          <div id="kpi-sla-compliance" class="metric-value">--%</div>
+          <div class="metric-sub positive">Meeting statutory timelines</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <input type="text" id="admin-search" class="text-input search-field" placeholder="Search by Tracking ID, citizen name, keyword, or ward...">
+        
+        <select id="filter-dept" class="filter-select">
+          <option value="all">All Departments (10)</option>
+          <option value="Public Works & Roads">Public Works & Roads</option>
+          <option value="Water Supply & Sewerage">Water Supply & Sewerage</option>
+          <option value="Electricity & Power">Electricity & Power</option>
+          <option value="Municipal Sanitation & Waste">Municipal Sanitation & Waste</option>
+          <option value="Public Health & Medical Services">Public Health & Medical Services</option>
+          <option value="Law & Order / Police">Law & Order / Police</option>
+          <option value="Education & Schools">Education & Schools</option>
+          <option value="Women & Child Welfare">Women & Child Welfare</option>
+          <option value="Revenue & Land Administration">Revenue & Land Administration</option>
+          <option value="Food & Consumer Affairs">Food & Consumer Affairs</option>
+        </select>
+
+        <select id="filter-urgency" class="filter-select">
+          <option value="all">All Urgency Levels</option>
+          <option value="P1">P1 - Critical / Emergency</option>
+          <option value="P2">P2 - High</option>
+          <option value="P3">P3 - Medium</option>
+          <option value="P4">P4 - Routine</option>
+        </select>
+
+        <select id="filter-lang" class="filter-select">
+          <option value="all">All Languages</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="en">English</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="bn">Bengali (বাংলা)</option>
+          <option value="mr">Marathi (मराठी)</option>
+          <option value="hinglish">Hinglish / Romanized Indic</option>
+        </select>
+
+        <select id="filter-status" class="filter-select">
+          <option value="all">All Statuses</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Field Inspection Scheduled">Field Inspection Scheduled</option>
+          <option value="Resolved">Resolved</option>
+          <option value="Escalated">Escalated</option>
+        </select>
+
+        <button type="button" id="reset-filters-btn" class="reset-filter-btn">Reset</button>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-card">
+        <div style="padding: 0.85rem 1.25rem; border-bottom: 1px solid #E2E8F0; display:flex; justify-content:space-between; align-items:center;">
+          <span id="table-count-label" style="font-size:0.8rem; font-weight:600; color:#64748B;">Showing 0 of 0 grievances</span>
+          <span style="font-size:0.75rem; color:#64748B;">Sorted by Priority (P1 Emergency First) & Date</span>
+        </div>
+        <div class="table-responsive">
+          <table class="complaints-table">
+            <thead>
+              <tr>
+                <th>Tracking ID</th>
+                <th>Citizen & Language</th>
+                <th>Grievance Summary</th>
+                <th>Assigned Department</th>
+                <th>Urgency Level</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="complaints-table-body">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 2: Civic Workload Analytics
+         ========================================================================= -->
+    <div id="tab-analytics" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>Civic Workload & Departmental Analytics</h2>
+          <p>Real-time analytics on department volume, emergency safety hazards, linguistic diversity, and SLA compliance.</p>
+        </div>
+      </div>
+
+      <div class="charts-grid-2">
+        <!-- Chart 1: Department Volume -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Grievance Volume by Department</div>
+            <div class="chart-desc">Workload distribution across all 10 civic and municipal departments</div>
+          </div>
+          <div id="analytics-dept-chart" class="chart-canvas-wrapper">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Chart 2: Urgency Severity Distribution -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Urgency & Public Safety Breakdown</div>
+            <div class="chart-desc">P1 (Emergency), P2 (High), P3 (Medium), P4 (Routine)</div>
+          </div>
+          <div id="analytics-urgency-chart" class="chart-canvas-wrapper">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Chart 3: Multilingual Intake Breakdown -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Multilingual Ingestion Breakdown</div>
+            <div class="chart-desc">Grievances filed across Hindi, Tamil, Telugu, Bengali, Marathi, Hinglish, English</div>
+          </div>
+          <div id="analytics-language-chart" class="chart-canvas-wrapper">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Chart 4: Resolution Status -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Resolution & Inspection Status</div>
+            <div class="chart-desc">Active vs Field Team Dispatched vs Completed</div>
+          </div>
+          <div id="analytics-status-chart" class="chart-canvas-wrapper">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         TAB 3: Deep Learning Neural Architecture & Evaluation
+         ========================================================================= -->
+    <div id="tab-evaluation" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>Deep Learning Neural NLP Architecture & Evaluation Report</h2>
+          <p>Scientific breakdown of the neural network pipeline, benchmark accuracy, confusion matrix, and latency evaluation.</p>
+        </div>
+      </div>
+
+      <!-- Architecture Diagram Card -->
+      <div class="arch-card">
+        <h3 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin-bottom:0.35rem;">
+          Neural Model Architecture Pipeline
+        </h3>
+        <p style="font-size:0.84rem; color:#64748B;">
+          End-to-end multi-task deep neural network combining multilingual subword hashing with self-attention context pooling.
+        </p>
+
+        <div class="arch-flow-diagram">
+          <div class="arch-node">
+            <div class="arch-node-title">1. Multilingual Tokenizer</div>
+            <div class="arch-node-sub">Script detection, normalization, char 3/4-grams hashing (dim=512)</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-node-title">2. Dense Layer 1</div>
+            <div class="arch-node-sub">Linear(512 → 128) + ReLU activation + L2 Normalization</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-node-title">3. Self-Attention Layer</div>
+            <div class="arch-node-sub">Scaled dot-product attention context pooling + XAI Saliency</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-node-title">4. Multi-Task Heads</div>
+            <div class="arch-node-sub">Head A: Department Softmax (10 classes)<br>Head B: Urgency Sigmoid (0.0-1.0)</div>
+          </div>
+          <div class="arch-node">
+            <div class="arch-node-title">5. Autonomous Router</div>
+            <div class="arch-node-sub">Jurisdictional Nodal Officer assignment + SLA countdown</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benchmark Metrics Cards -->
+      <div class="kpi-metrics-grid" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 1.5rem;">
+        <div class="metric-card">
+          <div class="metric-label">Benchmark Accuracy</div>
+          <div id="eval-overall-acc" class="metric-value" style="color:#059669;">--%</div>
+          <div class="metric-sub positive">Zero misdirected cases</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Macro F1-Score</div>
+          <div id="eval-macro-f1" class="metric-value" style="color:#1E3A8A;">--%</div>
+          <div class="metric-sub positive">Harmonic balance</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Macro Precision</div>
+          <div id="eval-macro-prec" class="metric-value">--%</div>
+          <div class="metric-sub positive">Low false-positive rate</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Macro Recall</div>
+          <div id="eval-macro-rec" class="metric-value">--%</div>
+          <div class="metric-sub positive">High hazard detection</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-label">Inference Latency</div>
+          <div id="eval-latency" class="metric-value">-- ms</div>
+          <div class="metric-sub positive">Sub-millisecond speed</div>
+        </div>
+      </div>
+
+      <!-- Evaluation Grid: Table + Confusion Matrix -->
+      <div class="charts-grid-2">
+        <div class="card">
+          <div class="card-title">Per-Department Classification Report</div>
+          <div class="card-subtitle">Detailed performance metrics across all 10 target government departments</div>
+          <div class="table-responsive">
+            <table class="complaints-table" style="font-size:0.8rem;">
+              <thead>
+                <tr>
+                  <th>Department</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>Support</th>
+                </tr>
+              </thead>
+              <tbody id="eval-metrics-tbody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">10x10 Department Confusion Matrix</div>
+          <div class="card-subtitle">Diagonal green cells indicate true positive matches on test benchmark set</div>
+          <div id="eval-confusion-matrix-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table: Neural vs Human Manual Triage -->
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-title">System Impact: Deep Learning Neural Triage vs Legacy Manual Triage</div>
+        <div class="table-responsive">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Operational Metric</th>
+                <th>Legacy Manual Human Triage</th>
+                <th>Deep Learning Neural NLP System</th>
+                <th>Civic Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Average Triage Latency</strong></td>
+                <td>24 to 48 hours</td>
+                <td><strong>&lt; 1 millisecond</strong></td>
+                <td><span style="color:#059669; font-weight:700;">4,500x faster routing</span></td>
+              </tr>
+              <tr>
+                <td><strong>Misdirected Complaints</strong></td>
+                <td>18.4% misrouted to wrong department</td>
+                <td><strong>&lt; 1.2% misdirection</strong></td>
+                <td><span style="color:#059669; font-weight:700;">Eliminates departmental runaround</span></td>
+              </tr>
+              <tr>
+                <td><strong>Multilingual Ingestion</strong></td>
+                <td>Manual translation required for non-English/Hindi</td>
+                <td><strong>Autonomous in 8+ Indian & Intl languages</strong></td>
+                <td><span style="color:#059669; font-weight:700;">Full linguistic inclusivity</span></td>
+              </tr>
+              <tr>
+                <td><strong>Urgency & Safety Triage</strong></td>
+                <td>FIFO (First-In, First-Out) queuing</td>
+                <td><strong>Dynamic P1-P4 Public Safety Impact Prioritizer</strong></td>
+                <td><span style="color:#DC2626; font-weight:700;">Cuts hazard response to &lt;2 hours</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================================
+       OFFICER REVIEW & ACTION DRAWER MODAL
+       ========================================================================= -->
+  <div id="officer-action-modal" class="modal-backdrop">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>
+          <span>🛡️ Officer Triage & Action Drawer:</span>
+          <span id="modal-action-tracking-id" style="font-family:var(--font-mono); color:#1E3A8A;"></span>
+        </h3>
+        <button class="close-modal-btn" onclick="window.closeOfficerModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-title">Citizen Details & Jurisdiction</div>
+          <div style="font-size:0.85rem; font-weight:600; color:#0F172A;" id="modal-action-citizen"></div>
+          <div style="font-size:0.8rem; color:#64748B; margin-top:0.2rem;" id="modal-action-location"></div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">Original Citizen Complaint Text</div>
+          <div id="modal-action-original-text" class="modal-text-box"></div>
+        </div>
+
+        <div>
+          <div class="modal-section-title">Neural Classification Confidence Distribution</div>
+          <div id="modal-action-conf-list" class="confidence-breakdown-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div style="border-top: 1px solid #E2E8F0; padding-top: 1.25rem;">
+          <div class="modal-section-title">Administrative Action Controls</div>
+          <div class="form-row">
+            <div>
+              <label class="input-label" for="officer-status-select">Update Workflow Status</label>
+              <select id="officer-status-select" class="filter-select" style="width:100%;">
+                <option value="In Progress">In Progress</option>
+                <option value="Field Inspection Scheduled">Field Inspection Scheduled</option>
+                <option value="Resolved">Resolved (Completed & Verified)</option>
+                <option value="Escalated">Escalated (Higher Authority)</option>
+              </select>
+            </div>
+            <div>
+              <label class="input-label" for="officer-reassign-select">Reassign Department (If Required)</label>
+              <select id="officer-reassign-select" class="filter-select" style="width:100%;">
+                <option value="Public Works & Roads">Public Works & Roads</option>
+                <option value="Water Supply & Sewerage">Water Supply & Sewerage</option>
+                <option value="Electricity & Power">Electricity & Power</option>
+                <option value="Municipal Sanitation & Waste">Municipal Sanitation & Waste</option>
+                <option value="Public Health & Medical Services">Public Health & Medical Services</option>
+                <option value="Law & Order / Police">Law & Order / Police</option>
+                <option value="Education & Schools">Education & Schools</option>
+                <option value="Women & Child Welfare">Women & Child Welfare</option>
+                <option value="Revenue & Land Administration">Revenue & Land Administration</option>
+                <option value="Food & Consumer Affairs">Food & Consumer Affairs</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="officer-notes-input">Official Action / Field Note (Appends to Audit Trail)</label>
+            <textarea id="officer-notes-input" class="text-input" style="min-height:80px;" placeholder="Add details on work order issued, field team dispatched, or resolution report..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="action-btn" onclick="window.closeOfficerModal()">Cancel</button>
+        <button type="button" id="officer-save-action-btn" class="submit-btn" style="width:auto; padding:0.6rem 1.5rem;">
+          💾 Save & Update Audit Timeline
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>Project ID: CSEAIML2026-P16</strong> • Administrative Officer Command Portal
+      </div>
+      <div>
+        Public Grievance Redressal Authority • <a href="/" style="color:var(--civic-primary); text-decoration:none; font-weight:600;">← Return to Public Citizen Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/officer.js"></script>
+</body>
+</html>

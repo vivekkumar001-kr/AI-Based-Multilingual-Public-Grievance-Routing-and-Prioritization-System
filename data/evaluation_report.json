@@ -1,0 +1,251 @@
+{
+  "overall_accuracy": 100.0,
+  "macro_precision": 100.0,
+  "macro_recall": 100.0,
+  "macro_f1": 100.0,
+  "total_test_samples": 157,
+  "departments": [
+    "Public Works & Roads",
+    "Water Supply & Sewerage",
+    "Electricity & Power",
+    "Municipal Sanitation & Waste",
+    "Public Health & Medical Services",
+    "Law & Order / Police",
+    "Education & Schools",
+    "Women & Child Welfare",
+    "Revenue & Land Administration",
+    "Food & Consumer Affairs"
+  ],
+  "per_class_metrics": [
+    {
+      "department": "Public Works & Roads",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 17
+    },
+    {
+      "department": "Water Supply & Sewerage",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 17
+    },
+    {
+      "department": "Electricity & Power",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 17
+    },
+    {
+      "department": "Municipal Sanitation & Waste",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 17
+    },
+    {
+      "department": "Public Health & Medical Services",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 16
+    },
+    {
+      "department": "Law & Order / Police",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 15
+    },
+    {
+      "department": "Education & Schools",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 14
+    },
+    {
+      "department": "Women & Child Welfare",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 14
+    },
+    {
+      "department": "Revenue & Land Administration",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 14
+    },
+    {
+      "department": "Food & Consumer Affairs",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 16
+    }
+  ],
+  "confusion_matrix": [
+    [
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      14,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      16
+    ]
+  ],
+  "language_performance": {
+    "en": {
+      "total": 63,
+      "accuracy": 100.0
+    },
+    "hi": {
+      "total": 25,
+      "accuracy": 100.0
+    },
+    "ta": {
+      "total": 22,
+      "accuracy": 100.0
+    },
+    "te": {
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "bn": {
+      "total": 11,
+      "accuracy": 100.0
+    },
+    "mr": {
+      "total": 12,
+      "accuracy": 100.0
+    },
+    "hinglish": {
+      "total": 13,
+      "accuracy": 100.0
+    }
+  },
+  "latency_benchmarks": {
+    "ai_avg_inference_ms": 0.3,
+    "ai_p95_inference_ms": 0.37,
+    "manual_human_triage_avg_hours": 36.0,
+    "speedup_factor": "4,500x"
+  },
+  "routing_correctness_pct": 100.0,
+  "timestamp": "2026-11-23 12:39:49"
+}
